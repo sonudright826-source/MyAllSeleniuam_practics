@@ -1,0 +1,26 @@
+package org.test;
+
+import org.testng.IRetryAnalyzer;
+import org.testng.ITestResult;
+
+public class RetryAnalyzer implements IRetryAnalyzer {
+
+    private int retryCount = 0;
+    private static final int maxRetryCount = 3; // kitni baar retry kare
+
+    @Override
+    public boolean retry(ITestResult result) {
+
+        if (retryCount < maxRetryCount) {
+            retryCount++;
+            System.out.println("Retrying Test: " 
+                + result.getName() 
+                + " | Retry Count: " + retryCount);
+            return true;   // test dubara chalega
+        }
+        return false;      // retry band
+    }
+
+
+
+}
